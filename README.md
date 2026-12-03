@@ -160,6 +160,23 @@ selected metrics is fixed by the firmware**, not by the order they
 appear in the array we send. The UI shows a note to that effect rather
 than pretending we have an ordering knob.
 
+### The HUD changes how the LCD fan runs
+
+Once the cooler has been pushed a CPU temperature it drives its LCD fan
+from a temperature curve instead of its no-telemetry default speed. So
+turning the HUD on changes the fan: quieter at idle, ramping to full
+speed at 90 °C. With the HUD on, reed-tpse always sends the real CPU
+temperature (whichever metrics are displayed) and stores a complete fan
+curve on the cooler in Smart Mode, replacing a Fixed Mode or custom
+curve set from the vendor app.
+
+This needs a reed-tpse build from December 2026 or later — re-run
+`./scripts/install.sh` to update. Older builds could stop the LCD fan
+entirely: whenever "CPU Temperature" was not one of the displayed
+metrics, and at CPU temperatures of 80 °C and above. See the
+[reed-tpse README](https://github.com/koconnorgit/reed-tpse#the-hud-and-the-lcd-fan)
+for the details and the curve.
+
 ## What this does *not* do (yet)
 
 The same things reed-tpse doesn't do yet:
